@@ -1,1 +1,100 @@
-<!doctype html><meta charset="utf-8"><title>Studio Nao</title><p><a href="terminos.html">Condiciones del servicio</a> · <a href="privacidad.html">Política de privacidad</a></p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Nao Fabrica</title>
+<meta name="description" content="Studio Nao Fabrica: the production and publishing desk of Studio Nao, an independent studio of original animated video channels.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><div class="barra">
+ <a class="marca" href="index.html"><span class="logo">F</span>Studio Nao Fabrica</a>
+ <nav><a href="#features">Features</a><a href="#tiktok">TikTok integration</a><a href="#faq">FAQ</a><a href="es.html">Español</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></nav>
+</div></header>
+<main>
+<section class="heroe">
+ <h1>Plan, review and publish original videos from one desk</h1>
+ <p>Studio Nao Fabrica is the production and publishing software of Studio Nao, an independent studio that creates
+ original animated channels (BIXARO, PIXELOCO, DREXON, MIZUKO and more). Every video is reviewed and approved by a person,
+ checked against each platform's rules, and published to the creator's own accounts through official APIs.</p>
+</section>
+
+<section id="features">
+<h2>What it does</h2>
+<div class="rejilla">
+ <div class="tarjeta"><h3>Production queue</h3><p>Each channel has its own queue: scripts, voices, original music and
+ animation are produced on the studio's computers and arrive as a long video plus two vertical shorts.</p></div>
+ <div class="tarjeta"><h3>Automatic inspection</h3><p>Before a video reaches the creator it is checked for frozen frames,
+ silence, black screens, wrong size or length, missing AI-content label and platform rules. Failures are sent back for correction.</p></div>
+ <div class="tarjeta"><h3>Human approval</h3><p>Nothing is published until the creator watches the video and presses
+ Approve. The creator can also request a correction with a note.</p></div>
+ <div class="tarjeta"><h3>Planner</h3><p>Approved videos get a publishing date and time per channel and per network,
+ so each account posts at a steady, human pace.</p></div>
+ <div class="tarjeta"><h3>Official publishing</h3><p>YouTube Data API, TikTok Content Posting API and Instagram/Facebook
+ Graph API. No browser automation and no password storage: accounts are connected with each platform's OAuth login.</p></div>
+ <div class="tarjeta"><h3>Daily report</h3><p>Views and retention of the creator's own posts, so the studio learns which
+ topics work and improves the next scripts.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Inside the app</h2>
+<div class="dos">
+ <figure><img src="img/videos.jpg" alt="Videos screen of Studio Nao Fabrica with videos waiting for approval and videos under correction" loading="lazy">
+ <figcaption>Videos: finished videos wait for the creator's approval; videos that failed inspection go back to correction.</figcaption></figure>
+ <figure><img src="img/plan.jpg" alt="Planner screen of Studio Nao Fabrica with the weekly schedule per channel" loading="lazy">
+ <figcaption>Planner: approved videos and their publishing time per day, channel and network.</figcaption></figure>
+</div>
+</section>
+
+<section id="tiktok">
+<h2>How the TikTok integration works</h2>
+<div class="dos">
+<div>
+<ol class="pasos">
+ <li><b>Connect.</b> In <i>Channels</i>, the creator presses <i>Connect TikTok</i> and signs in on TikTok's own
+ authorization page (Login Kit). The app never sees the password; the access token is stored encrypted on the studio computer.</li>
+ <li><b>Open the post screen.</b> For an approved short, the creator presses <i>Publish on TikTok</i>. The app asks TikTok
+ for the creator's info (<code>creator_info/query</code>) and shows the account nickname and avatar.</li>
+ <li><b>Review and choose.</b> The creator watches the preview, edits the caption and picks who can see the video from the
+ options TikTok returns. There is no default: the Publish button stays disabled until a privacy option is chosen.
+ Comments, Duet and Stitch are off by default and disabled if the account has turned them off.</li>
+ <li><b>Commercial content disclosure.</b> Off by default. If turned on, the creator says whether it promotes their own brand
+ or a third party, and the app shows the matching label ("Promotional content" or "Paid partnership").</li>
+ <li><b>Consent.</b> The screen shows "By posting, you agree to TikTok's Music Usage Confirmation" (and the Branded Content
+ Policy when it applies). The video is sent only after the creator presses <i>Publish</i>.</li>
+ <li><b>Post and confirm.</b> The video is uploaded with Direct Post, labelled as AI-generated content (<code>is_aigc</code>),
+ without watermarks or added branding. The app checks the publish status and tells the creator that TikTok may take a few
+ minutes to process it.</li>
+</ol>
+</div>
+<figure class="modal"><img src="img/tiktok.jpg" alt="Publish on TikTok screen: creator nickname, video preview, caption, privacy selector without default, interaction toggles, commercial content toggle and Music Usage Confirmation notice" loading="lazy">
+<figcaption>The Publish on TikTok screen inside Studio Nao Fabrica.</figcaption></figure>
+</div>
+
+<h2>TikTok products and scopes</h2>
+<table>
+ <tr><th>Product / scope</th><th>Why the app needs it</th></tr>
+ <tr><td>Login Kit · <code>user.info.basic</code></td><td>Sign in with TikTok and show the connected account's nickname and avatar on the post screen.</td></tr>
+ <tr><td>Content Posting API (Direct Post) · <code>video.publish</code></td><td>Publish the short the creator approved and confirmed, with the privacy and interaction settings they chose.</td></tr>
+ <tr><td><code>video.list</code></td><td>Read the creator's own posts (title, date, views) for the daily report and to confirm that a post went out.</td></tr>
+</table>
+</section>
+
+<section id="faq">
+<h2>FAQ</h2>
+<details><summary>Who can use Studio Nao Fabrica?</summary><p>Creators of Studio Nao channels, each connecting only the
+accounts they own. Every account is connected by its owner through the platform's official login.</p></details>
+<details><summary>Does it post without the creator's confirmation?</summary><p>No. On TikTok every post requires the creator to
+open the post screen, choose the privacy option and press Publish.</p></details>
+<details><summary>What content is published?</summary><p>Only original videos made by the studio: own characters, own voices
+and own music. Content is labelled as AI-generated when it applies. The app does not copy content from other platforms.</p></details>
+<details><summary>How do I disconnect an account or delete my data?</summary><p>Remove the app from TikTok
+(Settings and privacy → Security → Manage app permissions) or from each platform's connected apps. From that moment the
+app can no longer post or read anything. See the <a href="privacy.html">Privacy Policy</a>.</p></details>
+</section>
+</main>
+<footer><div class="barra"><span>© 2026 Studio Nao</span><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="es.html">Español</a></div></footer>
+</body>
+</html>

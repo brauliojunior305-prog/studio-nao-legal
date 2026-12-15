@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Nao Fabrica</title>
+<meta name="description" content="Studio Nao Fabrica: el escritorio de producción y publicación de Studio Nao, estudio independiente de canales animados originales.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><div class="barra">
+ <a class="marca" href="es.html"><span class="logo">F</span>Studio Nao Fabrica</a>
+ <nav><a href="#funciones">Funciones</a><a href="#tiktok">Integración con TikTok</a><a href="#preguntas">Preguntas</a><a href="index.html">English</a><a href="terminos.html">Condiciones del servicio</a><a href="privacidad.html">Política de privacidad</a></nav>
+</div></header>
+<main>
+<section class="heroe">
+ <h1>Planifica, revisa y publica videos originales desde un solo lugar</h1>
+ <p>Studio Nao Fabrica es el software de producción y publicación de Studio Nao, un estudio independiente que crea canales
+ animados originales (BIXARO, PIXELOCO, DREXON, MIZUKO y más). Cada video lo revisa y aprueba una persona, se controla con
+ las reglas de cada plataforma y se publica en las cuentas propias del creador por las API oficiales.</p>
+</section>
+
+<section id="funciones">
+<h2>Qué hace</h2>
+<div class="rejilla">
+ <div class="tarjeta"><h3>Cola de producción</h3><p>Cada canal tiene su cola: guion, voces, música propia y animación se
+ producen en las computadoras del estudio y llegan como un video largo y dos shorts verticales.</p></div>
+ <div class="tarjeta"><h3>Inspección automática</h3><p>Antes de llegar al creador se revisa imagen congelada, silencio,
+ pantalla negra, tamaño, duración, etiqueta de contenido IA y reglas de cada red. Lo que falla vuelve a corrección.</p></div>
+ <div class="tarjeta"><h3>Aprobación humana</h3><p>Nada se publica hasta que el creador mira el video y pulsa Aprobar.
+ También puede pedir una corrección con una nota.</p></div>
+ <div class="tarjeta"><h3>Planificador</h3><p>Los videos aprobados reciben día y hora por canal y por red, para publicar
+ a un ritmo constante y humano.</p></div>
+ <div class="tarjeta"><h3>Publicación oficial</h3><p>YouTube Data API, TikTok Content Posting API e Instagram/Facebook
+ Graph API. Sin navegador automático y sin guardar contraseñas: cada cuenta se conecta con el inicio de sesión OAuth de su red.</p></div>
+ <div class="tarjeta"><h3>Reporte diario</h3><p>Vistas y retención de las publicaciones propias, para aprender qué temas
+ funcionan y mejorar los próximos guiones.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dentro de la app</h2>
+<div class="dos">
+ <figure><img src="img/videos.jpg" alt="Pantalla Videos de Studio Nao Fabrica" loading="lazy">
+ <figcaption>Videos: los terminados esperan la aprobación del creador; los que no pasan la inspección vuelven a corrección.</figcaption></figure>
+ <figure><img src="img/plan.jpg" alt="Pantalla Planificador de Studio Nao Fabrica" loading="lazy">
+ <figcaption>Planificador: videos aprobados y su hora de publicación por día, canal y red.</figcaption></figure>
+</div>
+</section>
+
+<section id="tiktok">
+<h2>Cómo funciona la integración con TikTok</h2>
+<div class="dos">
+<div>
+<ol class="pasos">
+ <li><b>Conectar.</b> En <i>Canales</i>, el creador pulsa <i>Conectar TikTok</i> e inicia sesión en la página de
+ autorización de TikTok (Login Kit). La app nunca ve la contraseña; el token se guarda cifrado en la computadora del estudio.</li>
+ <li><b>Abrir la pantalla de publicación.</b> En un short aprobado, el creador pulsa <i>Publicar en TikTok</i>. La app
+ consulta a TikTok los datos del creador (<code>creator_info/query</code>) y muestra su apodo y foto.</li>
+ <li><b>Revisar y elegir.</b> El creador mira la vista previa, edita el texto y elige quién puede verlo entre las opciones
+ que devuelve TikTok. No hay valor por defecto: Publicar sigue desactivado hasta elegir. Comentarios, Dúo y Stitch están
+ apagados por defecto y bloqueados si la cuenta los tiene desactivados.</li>
+ <li><b>Contenido comercial.</b> Apagado por defecto. Si se activa, el creador indica si promociona su marca o la de un
+ tercero y la app muestra la etiqueta correspondiente («Contenido promocional» o «Colaboración pagada»).</li>
+ <li><b>Consentimiento.</b> La pantalla muestra «Al publicar, aceptas la Music Usage Confirmation de TikTok» (y la Branded
+ Content Policy cuando aplica). El video se envía solo cuando el creador pulsa <i>Publicar</i>.</li>
+ <li><b>Publicar y confirmar.</b> Se sube con Direct Post, con la etiqueta de contenido generado por IA (<code>is_aigc</code>),
+ sin marcas de agua. La app consulta el estado y avisa que TikTok puede tardar unos minutos en procesarlo.</li>
+</ol>
+</div>
+<figure class="modal"><img src="img/tiktok.jpg" alt="Pantalla Publicar en TikTok" loading="lazy">
+<figcaption>La pantalla «Publicar en TikTok» dentro de Studio Nao Fabrica.</figcaption></figure>
+</div>
+
+<h2>Productos y permisos de TikTok</h2>
+<table>
+ <tr><th>Producto / permiso</th><th>Para qué lo usa la app</th></tr>
+ <tr><td>Login Kit · <code>user.info.basic</code></td><td>Iniciar sesión con TikTok y mostrar apodo y foto de la cuenta en la pantalla de publicación.</td></tr>
+ <tr><td>Content Posting API (Direct Post) · <code>video.publish</code></td><td>Publicar el short que el creador aprobó y confirmó, con la privacidad y las interacciones que eligió.</td></tr>
+ <tr><td><code>video.list</code></td><td>Leer las publicaciones propias del creador (título, fecha, vistas) para el reporte diario y comprobar que salieron.</td></tr>
+</table>
+</section>
+
+<section id="preguntas">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Quién puede usar Studio Nao Fabrica?</summary><p>Los creadores de los canales de Studio Nao, cada uno
+conectando solo las cuentas que le pertenecen, con el inicio de sesión oficial de cada red.</p></details>
+<details><summary>¿Publica sin que el creador confirme?</summary><p>No. En TikTok cada publicación exige que el creador abra
+la pantalla de publicación, elija la privacidad y pulse Publicar.</p></details>
+<details><summary>¿Qué contenido se publica?</summary><p>Solo videos originales del estudio: personajes, voces y música
+propios, con etiqueta de IA cuando corresponde. La app no copia contenido de otras plataformas.</p></details>
+<details><summary>¿Cómo desconecto una cuenta o borro mis datos?</summary><p>Quita la app desde TikTok (Ajustes y
+privacidad → Seguridad → Permisos de apps) o desde las apps conectadas de cada red. Desde ese momento la app ya no puede
+publicar ni leer nada. Ver la <a href="privacidad.html">Política de privacidad</a>.</p></details>
+</section>
+</main>
+<footer><div class="barra"><span>© 2026 Studio Nao</span><a href="terminos.html">Condiciones del servicio</a><a href="privacidad.html">Política de privacidad</a><a href="index.html">English</a></div></footer>
+</body>
+</html>
