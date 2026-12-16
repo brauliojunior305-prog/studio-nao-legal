@@ -5,7 +5,7 @@ a{color:var(--acento)}
 header{position:sticky;top:0;background:rgba(15,17,23,.95);border-bottom:1px solid var(--borde);z-index:5}
 .barra{max-width:1080px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .marca{display:flex;align-items:center;gap:10px;color:var(--txt);text-decoration:none;font-weight:700;font-size:18px;margin-right:auto}
-.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#f59a4a,#e0562a);display:grid;place-items:center;color:#fff;font-weight:800}
+.logo{width:34px;height:34px;display:block}
 nav a{color:var(--suave);text-decoration:none;margin-left:14px;font-size:15px}
 nav a:hover{color:var(--txt)}
 main{max-width:1080px;margin:0 auto;padding:0 16px}
